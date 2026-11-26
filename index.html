@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Priyan M — QA Engineer</title>
+<meta name="description" content="QA engineer in Chennai. Manual and automation testing, API testing, Playwright suites and CI pipelines. Available for freelance work.">
+<meta property="og:title" content="Priyan M — QA Engineer">
+<meta property="og:description" content="Manual and automation testing, API testing, Playwright and CI. Available for freelance work.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2213%22>&#9989;</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a test report — status chips, ruled rows, tabular figures, one column of evidence. */
+:root {
+  --bg: #f7f7f9;
+  --surface: #ffffff;
+  --ink: #16161d;
+  --ink-soft: #55555f;
+  --ink-faint: #8a8a95;
+  --rule: #e2e2e8;
+  --accent: #3a3a8c;
+  --accent-soft: #ececf7;
+  --pass: #1f7a4d;
+  --pass-soft: #e3f3ea;
+  --flag: #9a5b00;
+  --flag-soft: #fbefdc;
+
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111117;
+    --surface: #1a1a22;
+    --ink: #ececef;
+    --ink-soft: #a9a9b6;
+    --ink-faint: #74747f;
+    --rule: #2b2b36;
+    --accent: #9b9bf0;
+    --accent-soft: #23233a;
+    --pass: #5fc78f;
+    --pass-soft: #162b20;
+    --flag: #e0a858;
+    --flag-soft: #2d2415;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111117;
+  --surface: #1a1a22;
+  --ink: #ececef;
+  --ink-soft: #a9a9b6;
+  --ink-faint: #74747f;
+  --rule: #2b2b36;
+  --accent: #9b9bf0;
+  --accent-soft: #23233a;
+  --pass: #5fc78f;
+  --pass-soft: #162b20;
+  --flag: #e0a858;
+  --flag-soft: #2d2415;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+.wrap {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+  padding-bottom: 2.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+.masthead h1 {
+  font-size: clamp(2.4rem, 9vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.02;
+}
+.role {
+  font-family: var(--mono);
+  font-size: .8rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: .9rem;
+}
+.lede {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  max-width: 34rem;
+  margin-top: 1.1rem;
+}
+.avail {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.5rem;
+  padding: .3rem .7rem .3rem .55rem;
+  background: var(--pass-soft);
+  color: var(--pass);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: .04em;
+}
+.dot { width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+
+/* ---------- counts ---------- */
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.count { background: var(--bg); padding: 1.2rem .25rem 1.3rem; }
+.count b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.count span { font-family: var(--mono); font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); }
+
+/* ---------- sections ---------- */
+section { padding-block: 3rem 0; }
+.shead { display: flex; align-items: baseline; gap: .85rem; margin-bottom: 1.6rem; }
+.shead h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
+.shead .line { flex: 1; height: 1px; background: var(--rule); }
+
+/* services */
+.svc { display: grid; gap: 1px; background: var(--rule); border-block: 1px solid var(--rule); }
+.svc > div { background: var(--bg); padding: 1.15rem 0; }
+@media (min-width: 40rem) { .svc > div { padding: 1.15rem 1.3rem; } .svc { grid-template-columns: 1fr 1fr; } }
+.svc h3 { font-size: .95rem; font-weight: 600; margin-bottom: .3rem; }
+.svc p { font-size: .9rem; color: var(--ink-soft); }
+
+/* work */
+.job { border-top: 1px solid var(--rule); padding-block: 1.6rem; }
+.job:last-child { border-bottom: 1px solid var(--rule); }
+.jtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1rem; }
+.job h3 { font-size: 1.05rem; font-weight: 600; min-width: 0; }
+.chip {
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .18rem .5rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.chip.own { background: var(--pass-soft); color: var(--pass); }
+.chip.team { background: var(--flag-soft); color: var(--flag); }
+.chip.client { background: var(--accent-soft); color: var(--accent); }
+.meta { font-family: var(--mono); font-size: .74rem; color: var(--ink-faint); margin-top: .35rem; }
+.job ul { margin: .85rem 0 0; padding-left: 1.05rem; display: grid; gap: .4rem; }
+.job li { font-size: .93rem; color: var(--ink-soft); }
+.job li::marker { color: var(--ink-faint); }
+.jlink { display: inline-block; margin-top: .85rem; font-family: var(--mono); font-size: .8rem; word-break: break-all; }
+
+/* stack */
+.stack { display: grid; gap: 1px; background: var(--rule); border-block: 1px solid var(--rule); }
+.srow { background: var(--bg); padding: .95rem 0; display: grid; gap: .25rem .9rem; }
+@media (min-width: 40rem) { .srow { grid-template-columns: 9.5rem 1fr; padding: .95rem 1.3rem; } }
+.srow dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); padding-top: .2rem; }
+.srow dd { margin: 0; font-size: .92rem; min-width: 0; }
+
+/* contact */
+.contact { margin-top: 3rem; padding: 1.8rem 1.3rem 2rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; }
+.contact h2 { font-size: 1.15rem; font-weight: 600; }
+.contact p { font-size: .93rem; color: var(--ink-soft); margin-top: .5rem; max-width: 30rem; }
+.rows { margin-top: 1.4rem; display: grid; gap: .7rem; }
+.crow { display: grid; grid-template-columns: 5.2rem 1fr; gap: .9rem; align-items: baseline; }
+.crow dt { font-family: var(--mono); font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); }
+.crow dd { margin: 0; font-family: var(--mono); font-size: .86rem; word-break: break-all; user-select: all; }
+.foot { margin-top: 2.5rem; font-family: var(--mono); font-size: .7rem; color: var(--ink-faint); letter-spacing: .05em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<style>
+html, body { margin: 0; }
+img { max-width: 100%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Chennai, India &middot; Remote or on-site</p>
+    <h1>Priyan M</h1>
+    <p class="role">QA Engineer &middot; Manual &amp; Automation Testing</p>
+    <p class="lede">I test web applications and find the defects that reach users &mdash; the ones where the screen says it worked and the database disagrees.</p>
+    <p class="avail"><span class="dot"></span> Available for freelance work</p>
+  </header>
+
+  <div class="counts">
+    <div class="count"><b>840</b><span>Test cases written</span></div>
+    <div class="count"><b>100+</b><span>Defects logged</span></div>
+    <div class="count"><b>2.5</b><span>Years testing</span></div>
+    <div class="count"><b>7</b><span>Modules owned</span></div>
+  </div>
+
+  <section>
+    <div class="shead"><h2>What I do</h2><span class="line"></span></div>
+    <div class="svc">
+      <div>
+        <h3>Functional and regression testing</h3>
+        <p>Test scenarios derived from your requirements, executed against each build, with positive, negative and edge cases rather than just the happy path.</p>
+      </div>
+      <div>
+        <h3>Test case design and documentation</h3>
+        <p>Written test cases you keep &mdash; in Zephyr, Excel or whatever your team already uses &mdash; so testing does not live only in one person's head.</p>
+      </div>
+      <div>
+        <h3>API testing</h3>
+        <p>REST endpoints checked in Postman and in code: status codes, response payloads, schema, auth behaviour, and whether the API agrees with what the UI displays.</p>
+      </div>
+      <div>
+        <h3>Playwright automation and CI</h3>
+        <p>Automated suites in TypeScript using the Page Object Model, wired into GitHub Actions so they run on every push and leave reports and traces behind when they fail.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Selected work</h2><span class="line"></span></div>
+
+    <article class="job">
+      <div class="jtop">
+        <h3>CRS 2.0 consumer-data platform</h3>
+        <span class="chip client">Client project</span>
+      </div>
+      <p class="meta">Procter &amp; Gamble, via Infinite &middot; Jul 2026 &ndash; Nov 2026</p>
+      <ul>
+        <li>Owned functional, regression, smoke and sanity testing across seven modules of an enterprise consumer-data platform.</li>
+        <li>Wrote and executed 343 test cases in Zephyr across three test cycles; logged and closed over 100 defects in Jira.</li>
+        <li>Verified changes at the database layer, not just on screen. Found a defect where a scope change reported success and rendered correctly in the UI but never persisted &mdash; invisible to anyone testing the interface alone.</li>
+        <li>Validated REST APIs in Postman against the data shown in the UI, and worked with the team's CodeceptJS API suite.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="jtop">
+        <h3>Saucedemo E2E automation suite</h3>
+        <span class="chip own">My own work &middot; public</span>
+      </div>
+      <p class="meta">Playwright &middot; TypeScript &middot; GitHub Actions</p>
+      <ul>
+        <li>Page Object Model suite covering login, cart and price-sorting flows, with both passing and failing paths and auto-retrying assertions.</li>
+        <li>Test-id locators rather than XPath, so the suite survives markup changes; credentials injected from CI variables and never committed.</li>
+        <li>Runs on Chromium, Firefox and WebKit on every push, with the HTML report kept as an artifact when a run fails.</li>
+      </ul>
+      <a class="jlink" href="https://github.com/Priyan-m/saucePlaywright">github.com/Priyan-m/saucePlaywright &rarr;</a>
+    </article>
+
+    <article class="job">
+      <div class="jtop">
+        <h3>Cucumber BDD framework &mdash; CI pipeline</h3>
+        <span class="chip team">Team framework</span>
+      </div>
+      <p class="meta">Cucumber &middot; Playwright &middot; GitHub Actions</p>
+      <ul>
+        <li>Took over a pipeline that had never produced a green run and fixed five distinct failures: the workflow sat in a subfolder so it never triggered, headless mode was hardcoded off, the runner image rolled forward and broke the browser, a redundant install step hung the job, and reports were discarded on failure.</li>
+        <li>Diagnosed a dependency-confusion issue where the runner was pulling a placeholder package instead of the project's test runner.</li>
+        <li>The framework itself was the team's; the pipeline work was mine.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="jtop">
+        <h3>Salesforce CRM &mdash; REST API automation</h3>
+        <span class="chip team">Team framework</span>
+      </div>
+      <p class="meta">Playwright &middot; TypeScript &middot; Salesforce REST API</p>
+      <ul>
+        <li>Extended the API test suite to cover Leads and Opportunities end to end: create, read, update and delete, each asserting on status code, response payload and the returned record id.</li>
+        <li>Handled authentication with the OAuth 2.0 username-password flow, generating an access token from the client id, client secret and user credentials, then chaining that token and the created record id through the subsequent requests.</li>
+        <li>Cross-checked API results against the Salesforce UI, so a record created through the API was confirmed to appear and read correctly on screen.</li>
+        <li>The framework was the team's; the API coverage for these objects was mine.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="jtop">
+        <h3>Employee Self-Service portal &mdash; UAT</h3>
+        <span class="chip client">Client project</span>
+      </div>
+      <p class="meta">Voltas Limited (TATA) &middot; 2024 &ndash; 2026</p>
+      <ul>
+        <li>Authored 497 manual test cases covering leave, attendance, payslips and product listings, executed through Zephyr.</li>
+        <li>Validated each screen against documented business rules and against the supplied designs before sign-off.</li>
+        <li>Found a leave-balance defect where leave applied against a Service Loss of Pay day regularised the attendance record but never reduced the balance.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Tools</h2><span class="line"></span></div>
+    <dl class="stack">
+      <div class="srow"><dt>Testing</dt><dd>Functional, regression, smoke, sanity, UI, UAT, exploratory, end-to-end, cross-browser</dd></div>
+      <div class="srow"><dt>Automation</dt><dd>Playwright, TypeScript, Page Object Model, fixtures, session reuse, parallel and cross-browser runs</dd></div>
+      <div class="srow"><dt>API</dt><dd>Postman, Playwright request fixture, REST, OAuth 2.0, status-code and payload validation</dd></div>
+      <div class="srow"><dt>Data</dt><dd>SQL &mdash; joins, aggregates, subqueries; test data from CSV, JSON and environment files</dd></div>
+      <div class="srow"><dt>Tracking</dt><dd>Jira, Zephyr, defect life cycle, severity and priority, root cause analysis</dd></div>
+      <div class="srow"><dt>Pipelines</dt><dd>GitHub Actions, Git, Allure and HTML reporting, trace and screenshot artifacts</dd></div>
+      <div class="srow"><dt>BDD</dt><dd>Cucumber, Gherkin, step definitions, Scenario Outline, tagged suites</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <div class="contact">
+      <h2>Get in touch</h2>
+      <p>Tell me what you have built and what worries you about it. I will tell you where I would start and roughly what it would take.</p>
+      <dl class="rows">
+        <div class="crow"><dt>Email</dt><dd>priyan082002@gmail.com</dd></div>
+        <div class="crow"><dt>Phone</dt><dd>+91 91235 07783</dd></div>
+        <div class="crow"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/priyanm-2a6246269">linkedin.com/in/priyanm-2a6246269</a></dd></div>
+        <div class="crow"><dt>GitHub</dt><dd><a href="https://github.com/Priyan-m">github.com/Priyan-m</a></dd></div>
+      </dl>
+    </div>
+    <p class="foot">Available immediately &middot; Chennai, India &middot; Open to remote and relocation</p>
+  </section>
+
+</div>
+</body>
+</html>
